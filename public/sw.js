@@ -1,5 +1,5 @@
-const CACHE_NAME = "my-study-agent-v2";
-const APP_SHELL = ["/", "/workspace", "/manifest.webmanifest", "/icon.svg"];
+const CACHE_NAME = "my-study-agent-v3";
+const APP_SHELL = ["./", "./workspace/", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -26,6 +26,6 @@ self.addEventListener("fetch", (event) => {
         caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => {});
         return response;
       })
-      .catch(() => caches.match(event.request).then((cached) => cached || caches.match("/workspace")))
+      .catch(() => caches.match(event.request).then((cached) => cached || caches.match("./workspace/")))
   );
 });
